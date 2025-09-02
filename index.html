@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario de Pacientes</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="rut.js"></script>
+</head>
+
+<body>
+    <h2>Registro de Pacientes</h2>
+    <form action="guardar.php" method="POST" onsubmit="return validarFormulario();">
+        <input type="text" name="rut" placeholder="RUT" maxlength="12" required>
+        <input type="text" name="nombres" placeholder="Nombres" maxlength="50" required>
+        <input type="text" name="apellidos" placeholder="Apellidos" maxlength="50" required>
+        <input type="date" name="fecha_nacimiento" max="<?= date('Y-m-d') ?>" required>
+        <input type="text" name="direccion" placeholder="Dirección" maxlength="50" required>
+        <input type="text" name="ciudad" placeholder="Ciudad" maxlength="50" required>
+        <input type="text" name="telefono" placeholder="Teléfono" maxlength="50" required>
+        <input type="email" name="email" placeholder="Email" maxlength="50" required>
+        <select name="estado_civil" required>
+            <option value="">Estado civil</option>
+            <option value="Soltero">Soltero</option>
+            <option value="Casado">Casado</option>
+            <option value="Divorciado">Divorciado</option>
+            <option value="Viudo">Viudo</option>
+        </select>
+        <textarea name="comentarios" placeholder="Comentarios (opcional)" maxlength="300"></textarea>
+        <br>
+        <button type="submit">Guardar</button>
+        <button type="reset">Limpiar</button>
+        <button type="button" onclick="window.close();">Cerrar</button>
+    </form>
+
+    <hr>
+    <h3>Buscar paciente por apellido</h3>
+    <form action="buscar.php" method="GET">
+        <input type="text" name="apellido" placeholder="Apellido" required>
+        <button type="submit">Buscar</button>
+    </form>
+</body>
+
+</html>
